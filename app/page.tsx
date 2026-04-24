@@ -206,46 +206,58 @@ export default function Home() {
 
 
 
-      {/* --- Featured Products --- */}
-      <section id="products" className="py-24 bg-gray-50 px-6">
-        <div className="max-w-7xl mx-auto text-center">
-          <motion.h2 
-            initial="hidden" whileInView="visible" viewport={{ once: false }} variants={fadeInUp}
-            className="text-4xl font-bold mb-16 text-gray-900 uppercase tracking-widest"
-          >
-            Featured Products
-          </motion.h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {[ 
-              { title: "Red Chira", img: "/chira-product.png", desc: "Pure, nutritious red flattened rice sourced from local paddy." },
-              { title: "White Chira", img: "/chira2.png", desc: "Traditional white flattened rice, expertly processed for texture." },
-              { title: "Premium Muri", img: "/muri.png", desc: "Crispy, light, and 100% natural puffed rice for your snacks." },
-              { title: "Deshi Puffed Rice", img: "/muri2.png", desc: "Traditional deshi puffed rice, perfectly crunchy and healthy." }
-            ].map((product, index) => (
-              <motion.div 
-                key={index} 
-                initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: false }}
-                whileHover={{ y: -10 }} 
-                className="bg-white rounded-[2.5rem] shadow-lg overflow-hidden border border-gray-100 p-2 transition-all duration-500"
-              >
-                <div className="relative h-60 rounded-[2rem] overflow-hidden">
-                  <Image src={product.img} alt={product.title} fill className="object-cover" />
-                </div>
-                <div className="p-6 text-left">
-                  <h3 className="text-xl font-bold text-green-800 mb-2">{product.title}</h3>
-                  <p className="text-sm text-gray-600 mb-6">{product.desc}</p>
-                  <motion.button 
-                    whileHover={{ scale: 1.05 }}
-                    className="w-full py-3 flex items-center justify-center gap-2 border-2 border-green-600 text-green-600 font-bold rounded-2xl hover:bg-green-600 hover:text-white transition"
-                  >
-                    View Details <ArrowRight size={18} />
-                  </motion.button>
-                </div>
-              </motion.div>
-            ))}
+     {/* --- Featured Products --- */}
+<section id="products" className="py-24 bg-gray-50 px-6">
+  <div className="max-w-7xl mx-auto text-center">
+    
+    {/* fixed fadeInUp error by passing direct props */}
+    <motion.h2 
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.6, ease: "easeOut" }}
+      className="text-4xl font-bold mb-16 text-gray-900 uppercase tracking-widest"
+    >
+      Featured Products
+    </motion.h2>
+
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      {[ 
+        { title: "Red Chira", img: "/chira-product.png", desc: "Pure, nutritious red flattened rice sourced from local paddy." },
+        { title: "White Chira", img: "/chira2.png", desc: "Traditional white flattened rice, expertly processed for texture." },
+        { title: "Premium Muri", img: "/muri.png", desc: "Crispy, light, and 100% natural puffed rice for your snacks." },
+        { title: "Deshi Puffed Rice", img: "/muri2.png", desc: "Traditional deshi puffed rice, perfectly crunchy and healthy." }
+      ].map((product, index) => (
+        <motion.div 
+          key={index} 
+          initial={{ opacity: 0, y: 40 }} 
+          whileInView={{ opacity: 1, y: 0 }} 
+          viewport={{ once: true }}
+          whileHover={{ y: -10 }} 
+          className="bg-white rounded-[2.5rem] shadow-lg overflow-hidden border border-gray-100 p-2 transition-all duration-500"
+        >
+          <div className="relative h-60 rounded-[2rem] overflow-hidden">
+            <Image src={product.img} alt={product.title} fill className="object-cover" />
           </div>
-        </div>
-      </section>
+          
+          <div className="p-6 text-left">
+            <h3 className="text-xl font-bold text-green-800 mb-2">{product.title}</h3>
+            <p className="text-sm text-gray-600 mb-6">{product.desc}</p>
+            
+            <motion.button 
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className="w-full py-3 flex items-center justify-center gap-2 border-2 border-green-600 text-green-600 font-bold rounded-2xl hover:bg-green-600 hover:text-white transition"
+            >
+              View Details <ArrowRight size={18} />
+            </motion.button>
+          </div>
+        </motion.div>
+      ))}
+    </div>
+  </div>
+</section>
+
 
       {/* --- Production Highlights --- */}
       <section id="production" className="relative py-32 bg-white px-6 overflow-hidden">
